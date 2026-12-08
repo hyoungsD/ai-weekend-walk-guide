@@ -1,0 +1,112 @@
+/* 주말 동네 산책 디자인 토큰 (시안 v0.2)
+   색상, 글꼴, 간격, 둥글기, 그림자, 크기만 정의한다.
+   구현 시 src/styles/tokens.css로 그대로 옮겨 쓴다. */
+:root {
+  /* 바탕과 면 */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-warm: #fdf4e8;   /* 아침 햇살 바탕 */
+  --color-surface-muted: #f6f4f0;
+  --color-border: #ebe5da;
+  --color-border-strong: #d6ccbd;
+
+  /* 글자 */
+  --color-text: #1f2421;
+  --color-text-muted: #545a56;
+  --color-text-subtle: #6b706c;
+
+  /* 주요 색: 공원 길의 초록, 아침 해의 주황 */
+  --color-primary: #2f6b4f;
+  --color-primary-strong: #234f3b;
+  --color-primary-soft: #e5efe8;
+  --color-on-primary: #ffffff;
+  --color-accent: #e2843a;
+  --color-accent-soft: #fde7d2;
+  --color-focus: #b85a17;
+
+  /* 풍경 일러스트 */
+  --color-sky-top: #fbe2c4;
+  --color-sky-bottom: #fff7ee;
+  --color-sun: #f0a35a;
+  --color-hill-far: #dbe6d5;
+  --color-hill-mid: #bcd2b7;
+  --color-hill-near: #94b893;
+  --color-tree: #5d8c66;
+  --color-tree-light: #7aa67f;
+  --color-trunk: #8a6a4f;
+  --color-path: #f3e2c8;
+  --color-water: #b9d6e4;
+
+  /* 상태 */
+  --color-danger: #b03e2c;
+  --color-danger-soft: #fbe8e4;
+  --color-on-danger: #ffffff;
+  --color-easy: #2f6b4f;
+  --color-easy-bg: #e5efe8;
+  --color-normal: #85550f;
+  --color-normal-bg: #fbeed5;
+  --color-hard: #9a3829;
+  --color-hard-bg: #f8e1db;
+
+  /* 날씨 아이콘 (따뜻한 바탕 위 그래픽 대비 3:1 이상) */
+  --color-weather-sun: #c4651e;
+  --color-weather-cloud: #7b8995;
+  --color-weather-rain: #3d72b3;
+  --color-weather-snow: #5288b8;
+
+  /* 외부 지도 버튼 (네이버 초록은 흰 글자 대비 4.5:1을 위해 한 단계 어둡게) */
+  --color-kakao: #fee500;
+  --color-on-kakao: #191919;
+  --color-naver: #00843d;
+  --color-on-naver: #ffffff;
+
+  /* 글꼴 */
+  --font-family-base: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-size-xs: 13px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 36px;
+  --font-size-display: clamp(30px, 4.6vw, 46px);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.6;
+
+  /* 간격 (4px 단위) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 둥글기 */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* 그림자 */
+  --shadow-card: 0 1px 2px rgba(31, 36, 33, 0.06), 0 6px 18px rgba(31, 36, 33, 0.06);
+
+  /* 크기 */
+  --size-touch: 44px;
+  --size-button: 48px;
+  --size-badge: 26px;
+  --header-height: 64px;
+  --container-max: 1120px;
+  --aside-width: 360px;
+  --icon-size-xs: 16px;
+  --icon-size-sm: 20px;
+  --icon-size-md: 28px;
+  --icon-size-lg: 64px;
+}

@@ -1,0 +1,81 @@
+/* 공통: 리셋, 레이아웃, 헤더, 푸터, 버튼, 배지, 썸네일 (토큰 변수만 사용) */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-base); font-size: var(--font-size-md); line-height: var(--line-height-base); overflow-x: clip; word-break: keep-all; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--space-4); }
+@media (min-width: 768px) { .container { padding-inline: var(--space-6); } }
+
+.skip-link { position: absolute; left: var(--space-4); top: calc(-1 * var(--space-16)); padding: var(--space-2) var(--space-4); background: var(--color-primary); color: var(--color-on-primary); border-radius: var(--radius-sm); z-index: 10; }
+.skip-link:focus { top: var(--space-2); }
+
+/* 시안 전용 이동 막대 (실제 구현에는 넣지 않음) */
+.design-bar { background: var(--color-text); color: var(--color-bg); font-size: var(--font-size-xs); }
+.design-bar .container { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); min-height: 36px; padding-block: var(--space-1); }
+.design-bar a { color: inherit; text-underline-offset: 3px; }
+.design-bar a[aria-current="page"] { font-weight: var(--font-weight-bold); text-decoration: none; }
+
+/* 헤더 */
+.site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--header-height); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.logo svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.nav ul { display: flex; gap: var(--space-1); }
+.nav a { display: inline-flex; align-items: center; min-height: var(--size-touch); padding-inline: var(--space-3); border-radius: var(--radius-pill); color: var(--color-text-muted); font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); text-decoration: none; white-space: nowrap; }
+.nav a:hover { color: var(--color-text); background: var(--color-surface-muted); }
+.nav a[aria-current="page"] { background: var(--color-primary-soft); color: var(--color-primary-strong); }
+@media (min-width: 768px) { .nav a { font-size: var(--font-size-md); padding-inline: var(--space-4); } }
+
+/* 푸터 */
+.site-footer { margin-top: var(--space-16); background: var(--color-surface-muted); border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.site-footer .container { display: grid; gap: var(--space-2); padding-block: var(--space-8); }
+.site-footer strong { color: var(--color-text); }
+@media (min-width: 768px) { .site-footer .container { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+
+/* 버튼 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--size-button); padding: 0 var(--space-5); border: 1px solid transparent; border-radius: var(--radius-md); font-size: var(--font-size-md); font-weight: var(--font-weight-bold); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
+.btn--primary:hover { background: var(--color-primary-strong); }
+.btn--ghost { background: var(--color-surface); border-color: var(--color-border-strong); color: var(--color-text); }
+.btn--ghost:hover { background: var(--color-surface-muted); }
+
+/* 배지 */
+.badges { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.badge { display: inline-flex; align-items: center; height: var(--size-badge); padding: 0 var(--space-2); border-radius: var(--radius-pill); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); white-space: nowrap; }
+.badge--easy { background: var(--color-easy-bg); color: var(--color-easy); }
+.badge--normal { background: var(--color-normal-bg); color: var(--color-normal); }
+.badge--hard { background: var(--color-hard-bg); color: var(--color-hard); }
+.badge--cancel { background: var(--color-danger); color: var(--color-on-danger); }
+
+/* 섹션 제목 */
+.section { padding-block: var(--space-10); }
+.section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); }
+.section__title { font-size: var(--font-size-xl); line-height: var(--line-height-tight); letter-spacing: -0.01em; }
+.section__sub { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.section--join { padding-bottom: 0; }
+.section--after { padding-top: 0; }
+@media (min-width: 768px) { .section { padding-block: var(--space-12); } .section--join { padding-bottom: 0; } .section--after { padding-top: 0; } .section__title { font-size: var(--font-size-2xl); } }
+
+/* 썸네일 일러스트 (이미지 자리) */
+.thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-surface-warm); border-radius: var(--radius-md); }
+.thumb svg { width: 100%; height: 100%; }
+.sc-sky { fill: var(--color-sky-top); }
+.sc-sun { fill: var(--color-sun); }
+.sc-glow { fill: var(--color-sun); opacity: 0.18; }
+.sc-far { fill: var(--color-hill-far); }
+.sc-mid { fill: var(--color-hill-mid); }
+.sc-near { fill: var(--color-hill-near); }
+.sc-path { fill: var(--color-path); }
+.sc-water { fill: var(--color-water); }
+.sc-tree { fill: var(--color-tree); }
+.sc-tree-light { fill: var(--color-tree-light); }
+.sc-trunk { fill: var(--color-trunk); }
+.thumb--muted svg { filter: grayscale(0.85); opacity: 0.7; }

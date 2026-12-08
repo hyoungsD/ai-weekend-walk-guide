@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상태 모음 · 주말 동네 산책 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false"><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity=".2"/>
+<path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 10.2a4.2 4.2 0 0 0 .5 8.3z" fill="currentColor" fill-opacity=".15"/></g></symbol><symbol id="i-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 14.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 6.2a4.2 4.2 0 0 0 .5 8.3z" fill="currentColor" fill-opacity=".15"/>
+<path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3"/></g></symbol><symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 14.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 6.2a4.2 4.2 0 0 0 .5 8.3z" fill="currentColor" fill-opacity=".15"/><circle cx="8.5" cy="18.5" r="1" fill="currentColor"/><circle cx="12.5" cy="20.5" r="1" fill="currentColor"/><circle cx="16.5" cy="18.5" r="1" fill="currentColor"/></g></symbol><symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol><symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/>
+<path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/>
+<path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></g></symbol><symbol id="i-free" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/>
+<path d="M8.3 9l1.8 6 1.9-6 1.9 6 1.8-6M7.6 12h8.8"/></g></symbol><symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<path d="M12 7.5v5.5M12 16.2v.3"/></g></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/>
+<path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol><symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/>
+<path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></g></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12h14M13 6l6 6-6 6"/></g></symbol><symbol id="i-retry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></g></symbol></svg>
+<a class="skip-link" href="#main">본문 바로가기</a><div class="design-bar" role="note">
+<div class="container"><span>디자인 시안 v0.2 · 기획서 v0.3 기준 · 오늘을 2026.12.08로 가정한 예시 데이터</span><a href="index.html">홈</a><a href="walks.html">모임 목록</a><a href="walk-detail.html">모임 상세</a><a href="states.html" aria-current="page">상태 모음</a></div></div>
+<header class="site-header">
+<div class="container site-header__inner"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="sc-sun" cx="20" cy="12" r="6"/>
+<path class="sc-near" d="M2 26c8-6 16-7 28-5v7H2z"/>
+<path class="sc-path" d="M12 28c3-3 7-5 12-6l1 1c-4 1-7 3-9 5z"/></svg><span>주말 동네 산책</span></a>
+<nav class="nav" aria-label="주요 메뉴">
+<ul>
+<li><a href="index.html">홈</a></li>
+<li><a href="walks.html">모임 목록</a></li></ul></nav></div></header>
+<main id="main"><div class="page-head">
+<div class="container">
+<h1>상태 모음</h1>
+<p>기획서 6장, 7장, 9장의 예외 상황과 빈 상태를 한곳에 모았어요. 구현할 때 이 화면을 기준으로 맞춰 주세요.</p></div></div>
+<div class="container section"><div class="states">
+<section class="state">
+<h2>날씨 아이콘 4종</h2>
+<p>아이콘은 aria-hidden 처리하고 한국어 상태를 항상 옆에 써요. 구름 조금, 안개, 알 수 없음은 cloud, 이슬비와 뇌우는 rain 아이콘을 써요.</p>
+<ul class="icon-row">
+<li><svg class="weather-icon weather-icon--sm weather-icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>맑음</li>
+<li><svg class="weather-icon weather-icon--sm weather-icon--cloud" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg>흐림</li>
+<li><svg class="weather-icon weather-icon--sm weather-icon--rain" aria-hidden="true" focusable="false"><use href="#i-rain"/></svg>비</li>
+<li><svg class="weather-icon weather-icon--sm weather-icon--snow" aria-hidden="true" focusable="false"><use href="#i-snow"/></svg>눈</li></ul>
+</section>
+<section class="state">
+<h2>날씨: 강수확률 정보 없음</h2>
+<p>precipitationProbability가 null이면 강수확률 칸에 "정보 없음"을 보여줘요. 기온은 그대로 표시해요.</p>
+<section class="panel weather" aria-labelledby="main-w0"><div class="weather__head">
+<h3 class="panel__title" id="main-w0">산책 날 날씨</h3>
+<p class="weather__date">12월 19일 (토) 예보</p></div><div class="weather__body" aria-live="polite"><div class="weather__now"><svg class="weather-icon weather-icon--cloud" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><div><p class="weather__label">구름 조금</p></div></div><dl class="weather__stats"><div><dt>최고</dt><dd>4°C</dd></div><div><dt>최저</dt><dd>-3°C</dd></div><div><dt>강수확률</dt><dd class="is-empty">정보 없음</dd></div></dl><p class="weather__source">Open-Meteo 예보 기준이며 실제 날씨와 다를 수 있습니다.<br>날씨 데이터: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></p></div>
+</section>
+</section>
+<section class="state">
+<h2>날씨: 불러오는 중</h2>
+<p>제목은 두고 내용 영역(.weather__body)에만 aria-live="polite"를 걸어 안내 문구를 읽어 줘요.</p>
+<section class="panel weather" aria-labelledby="main-w1"><div class="weather__head">
+<h3 class="panel__title" id="main-w1">산책 날 날씨</h3>
+<p class="weather__date">12월 12일 (토) 예보</p></div><div class="weather__body" aria-live="polite"><div class="skeleton" aria-hidden="true"></div><p class="weather__msg">날씨 정보를 불러오는 중입니다...</p></div>
+</section>
+</section>
+<section class="state">
+<h2>날씨: 실패 또는 5초 타임아웃</h2>
+<p>날씨 카드 안에서만 오류를 보여주고, 일정과 지도 링크는 그대로 둬요.</p>
+<section class="panel weather" aria-labelledby="main-w2"><div class="weather__head">
+<h3 class="panel__title" id="main-w2">산책 날 날씨</h3>
+<p class="weather__date">12월 12일 (토) 예보</p></div><div class="weather__body" aria-live="polite"><p class="weather__msg"><svg aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>날씨 정보를 불러오지 못했습니다.</p><button class="btn btn--ghost" type="button"><svg aria-hidden="true" focusable="false"><use href="#i-retry"/></svg>다시 시도</button></div>
+</section>
+</section>
+<section class="state">
+<h2>날씨: 예보 범위 밖</h2>
+<p>오늘 + 15일보다 뒤인 모임. API를 호출하지 않아요.</p>
+<section class="panel weather" aria-labelledby="main-w3"><div class="weather__head">
+<h3 class="panel__title" id="main-w3">산책 날 날씨</h3>
+<p class="weather__date">12월 27일 (일)</p></div><div class="weather__body" aria-live="polite"><p class="weather__msg"><svg aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>예보 준비 중입니다. 산책일 15일 전부터 확인할 수 있어요.</p></div>
+</section>
+</section>
+<section class="state">
+<h2>날씨: 지난 모임</h2>
+<p>API를 호출하지 않고 안내만 보여줘요. 취소된 모임은 날씨 카드 자체를 숨겨요.</p>
+<section class="panel weather" aria-labelledby="main-w4"><div class="weather__head">
+<h3 class="panel__title" id="main-w4">산책 날 날씨</h3>
+<p class="weather__date">12월 6일 (일)</p></div><div class="weather__body" aria-live="polite"><p class="weather__msg"><svg aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>지난 모임이라 날씨 예보를 보여주지 않아요.</p></div>
+</section>
+</section>
+<section class="state state--wide">
+<h2>상세: 취소된 모임</h2>
+<p>제목 위에 배너를 두고 날씨 카드는 숨겨요. 오른쪽 열에 집결지만 남으므로 .detail__aside--single로 768px 이상에서도 한 칸으로 써요.</p>
+<div class="detail">
+<article class="detail__info"><div class="banner" role="status"><svg aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><div><strong>이 모임은 취소되었습니다.</strong>
+<p>다른 예정 모임은 <a href="walks.html">모임 목록</a>에서 확인할 수 있어요.</p></div></div><div class="thumb thumb--muted"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="나무가 빽빽한 겨울 숲길 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="230" cy="64" r="34"/><circle class="sc-sun" cx="230" cy="64" r="19"/>
+<path class="sc-far" d="M0 112 C 70 92 140 104 200 96 S 290 88 320 100 V180 H0Z"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-path" d="M140 180 C 158 160 196 146 250 136 L 258 138 C 214 150 184 164 176 180Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(96 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(134 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(200 134) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(238 140) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="badges"><span class="badge badge--cancel">취소</span><span class="badge badge--normal">보통</span></div>
+<h3 class="detail__title">서울숲 겨울 숲길 걷기</h3>
+<dl class="facts facts--wide"><div><dt>날짜</dt><dd><time datetime="2026-12-13">2026.12.13 (일)</time></dd></div><div><dt>시간</dt><dd class="nowrap">08:30 – 10:30</dd></div><div><dt>거리</dt><dd>4.5km</dd></div><div><dt>예상 소요 시간</dt><dd>약 120분</dd></div></dl>
+</article>
+<aside class="detail__aside detail__aside--single" aria-label="집결지">
+<section class="panel" aria-labelledby="main-pc">
+<h3 class="panel__title" id="main-pc">집결지</h3>
+<p class="place__name">서울숲 2번 출입구</p>
+<p class="place__addr">[도로명 주소]</p><div class="map-links">
+<a class="map-link map-link--kakao" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span class="map-link__text">카카오맵에서 보기</span><span class="map-link__ext">새 탭<svg aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></span></a>
+<a class="map-link map-link--naver" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span class="map-link__text">네이버지도에서 보기</span><span class="map-link__ext">새 탭<svg aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></span></a></div>
+</section>
+</aside></div>
+</section>
+<section class="state state--wide">
+<h2>홈: 같은 날짜 모임 2건</h2>
+<p>가장 가까운 날짜에 취소되지 않은 모임이 2건이면 .highlights--pair로 2장을 나란히 보여줘요. 768px 미만에서는 위아래로 쌓여요. 두 번째 카드는 배치 확인용 자리 표시예요.</p>
+<div class="highlights highlights--pair">
+<article class="highlight"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="청계천 물길을 따라 이어진 아침 산책로 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="250" cy="64" r="34"/><circle class="sc-sun" cx="250" cy="64" r="19"/>
+<path class="sc-far" d="M0 112 C 70 92 140 104 200 96 S 290 88 320 100 V180 H0Z"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-water" d="M0 152 C 100 142 220 158 320 146 V180 H0Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(130 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(202 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="highlight__body"><div class="badges"><span class="badge badge--easy">쉬움</span></div>
+<h3 class="highlight__title">청계천 아침 물길 산책</h3>
+<dl class="facts"><div><dt>날짜</dt><dd><time datetime="2026-12-12">2026.12.12 (토)</time></dd></div><div><dt>시간</dt><dd class="nowrap">08:00 – 09:30</dd></div><div><dt>집결지</dt><dd>청계천 오간수교 앞</dd></div><div><dt>거리</dt><dd>3.2km</dd></div></dl>
+<a class="btn btn--primary" href="walk-detail.html">자세히 보기 <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
+</article>
+<article class="highlight"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="숲길 산책로 예시 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="230" cy="64" r="34"/><circle class="sc-sun" cx="230" cy="64" r="19"/>
+<path class="sc-far" d="M0 112 C 70 92 140 104 200 96 S 290 88 320 100 V180 H0Z"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-path" d="M140 180 C 158 160 196 146 250 136 L 258 138 C 214 150 184 164 176 180Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(96 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(134 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(200 134) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(238 140) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="highlight__body"><div class="badges"><span class="badge badge--normal">보통</span></div>
+<h3 class="highlight__title">[같은 날 두 번째 모임]</h3>
+<dl class="facts"><div><dt>날짜</dt><dd><time datetime="2026-12-12">2026.12.12 (토)</time></dd></div><div><dt>시간</dt><dd class="nowrap">[시작 – 종료]</dd></div><div><dt>집결지</dt><dd>[집결지]</dd></div><div><dt>거리</dt><dd>[거리]</dd></div></dl>
+<a class="btn btn--primary" href="walk-detail.html">자세히 보기 <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
+</article>
+</div>
+</section>
+<section class="state">
+<h2>상세: 없는 모임</h2>
+<p>/walks/잘못된-id 로 들어왔을 때 상세 페이지 안에서 보여줘요.</p><div class="empty">
+<h3 class="empty__title">요청하신 모임을 찾을 수 없어요.</h3>
+<p>주소가 바뀌었거나 삭제된 모임일 수 있어요.</p>
+<a class="btn btn--primary" href="walks.html">모임 목록으로 돌아가기</a></div>
+</section>
+<section class="state">
+<h2>홈: 예정 모임이 없을 때</h2>
+<p>취소되지 않은 예정 모임이 없으면 하이라이트 대신 보여줘요.</p><div class="empty">
+<h3 class="empty__title">현재 예정된 모임이 없어요.</h3>
+<p>지난 모임을 둘러보세요.</p>
+<a class="btn btn--ghost" href="walks.html">지난 모임 보기</a></div>
+</section>
+<section class="state">
+<h2>목록: 탭이 비었을 때</h2>
+<p>해당 탭의 카드가 0건일 때 보여줘요.</p><div class="empty">
+<h3 class="empty__title">아직 지난 모임이 없어요.</h3>
+<p>첫 모임이 끝나면 이곳에 기록이 남아요.</p></div>
+</section>
+<section class="state">
+<h2>이미지 로드 실패</h2>
+<p>깨진 이미지 대신 토큰 배경색의 대체 박스를 보여줘요.</p><div class="thumb thumb--fallback" role="img" aria-label="모임 이미지를 불러오지 못했어요"><svg aria-hidden="true" focusable="false"><use href="#i-image"/></svg><span>이미지를 불러오지 못했어요</span></div>
+</section></div></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p><strong>주말 동네 산책</strong>은 동네 주민이 자율로 운영하는 무료 산책 모임이에요. 참가 신청 없이 시간에 맞춰 집결지로 오시면 돼요.</p>
+<p>날씨 데이터: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></p></div></footer>
+</body>
+</html>

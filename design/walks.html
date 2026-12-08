@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모임 목록 · 주말 동네 산책</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false"><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity=".2"/>
+<path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 10.2a4.2 4.2 0 0 0 .5 8.3z" fill="currentColor" fill-opacity=".15"/></g></symbol><symbol id="i-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 14.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 6.2a4.2 4.2 0 0 0 .5 8.3z" fill="currentColor" fill-opacity=".15"/>
+<path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3"/></g></symbol><symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 14.5h9.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 6.2a4.2 4.2 0 0 0 .5 8.3z" fill="currentColor" fill-opacity=".15"/><circle cx="8.5" cy="18.5" r="1" fill="currentColor"/><circle cx="12.5" cy="20.5" r="1" fill="currentColor"/><circle cx="16.5" cy="18.5" r="1" fill="currentColor"/></g></symbol><symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol><symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/>
+<path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/>
+<path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></g></symbol><symbol id="i-free" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/>
+<path d="M8.3 9l1.8 6 1.9-6 1.9 6 1.8-6M7.6 12h8.8"/></g></symbol><symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<path d="M12 7.5v5.5M12 16.2v.3"/></g></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/>
+<path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol><symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/>
+<path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></g></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12h14M13 6l6 6-6 6"/></g></symbol><symbol id="i-retry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></g></symbol></svg>
+<a class="skip-link" href="#main">본문 바로가기</a><div class="design-bar" role="note">
+<div class="container"><span>디자인 시안 v0.2 · 기획서 v0.3 기준 · 오늘을 2026.12.08로 가정한 예시 데이터</span><a href="index.html">홈</a><a href="walks.html" aria-current="page">모임 목록</a><a href="walk-detail.html">모임 상세</a><a href="states.html">상태 모음</a></div></div>
+<header class="site-header">
+<div class="container site-header__inner"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="sc-sun" cx="20" cy="12" r="6"/>
+<path class="sc-near" d="M2 26c8-6 16-7 28-5v7H2z"/>
+<path class="sc-path" d="M12 28c3-3 7-5 12-6l1 1c-4 1-7 3-9 5z"/></svg><span>주말 동네 산책</span></a>
+<nav class="nav" aria-label="주요 메뉴">
+<ul>
+<li><a href="index.html">홈</a></li>
+<li><a href="walks.html" aria-current="page">모임 목록</a></li></ul></nav></div></header>
+<main id="main"><div class="page-head">
+<div class="container">
+<h1>모임 목록</h1>
+<p>예정된 모임은 가까운 날짜순, 지난 모임은 최근 날짜순으로 보여요.</p></div></div>
+<div class="container"><div class="tabs" role="tablist" aria-label="모임 구분">
+<button class="tab" role="tab" id="tab-up" aria-selected="true" aria-controls="panel-up">예정 <span class="tab__count">(4)</span></button>
+<button class="tab" role="tab" id="tab-past" aria-selected="false" aria-controls="panel-past" tabindex="-1">지난 모임 <span class="tab__count">(1)</span></button></div>
+<section id="panel-up" role="tabpanel" aria-labelledby="tab-up"><div class="grid">
+<article class="card"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="청계천 물길을 따라 이어진 아침 산책로 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="230" cy="64" r="34"/><circle class="sc-sun" cx="230" cy="64" r="19"/>
+<path class="sc-far" d="M0 112 C 70 92 140 104 200 96 S 290 88 320 100 V180 H0Z"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-water" d="M0 152 C 100 142 220 158 320 146 V180 H0Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(130 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(202 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="card__body"><div class="badges"><span class="badge badge--easy">쉬움</span></div>
+<h2 class="card__title"><a href="walk-detail.html">청계천 아침 물길 산책</a></h2>
+<p class="card__date"><time datetime="2026-12-12">2026.12.12 (토)</time> <span class="nowrap">· 08:00 – 09:30</span></p>
+<p class="card__place"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>청계천 오간수교 앞</p>
+<p class="card__meta">3.2km · 약 90분</p></div>
+</article>
+<article class="card card--cancelled"><div class="thumb thumb--muted"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="나무가 빽빽한 겨울 숲길 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="230" cy="64" r="34"/><circle class="sc-sun" cx="230" cy="64" r="19"/>
+<path class="sc-far" d="M0 112 C 70 92 140 104 200 96 S 290 88 320 100 V180 H0Z"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-path" d="M140 180 C 158 160 196 146 250 136 L 258 138 C 214 150 184 164 176 180Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(96 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(134 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(200 134) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(238 140) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="card__body"><div class="badges"><span class="badge badge--cancel">취소</span><span class="badge badge--normal">보통</span></div>
+<h2 class="card__title"><a href="walk-detail.html">서울숲 겨울 숲길 걷기</a></h2>
+<p class="card__date"><time datetime="2026-12-13">2026.12.13 (일)</time> <span class="nowrap">· 08:30 – 10:30</span></p>
+<p class="card__place"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>서울숲 2번 출입구</p>
+<p class="card__meta">4.5km · 약 120분</p></div>
+</article>
+<article class="card"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="완만한 언덕을 따라 오르는 남산 순환로 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="230" cy="64" r="34"/><circle class="sc-sun" cx="230" cy="64" r="19"/>
+<path class="sc-far" d="M0 120 C 60 70 120 60 170 66 S 260 96 320 104 V180 H0Z"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-path" d="M140 180 C 158 160 196 146 250 136 L 258 138 C 214 150 184 164 176 180Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(130 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(202 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="card__body"><div class="badges"><span class="badge badge--normal">보통</span></div>
+<h2 class="card__title"><a href="walk-detail.html">남산 북측순환로 아침 산책</a></h2>
+<p class="card__date"><time datetime="2026-12-19">2026.12.19 (토)</time> <span class="nowrap">· 07:30 – 09:30</span></p>
+<p class="card__place"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>남산 북측순환로 입구</p>
+<p class="card__meta">5.8km · 약 120분</p></div>
+</article>
+<article class="card"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="잔잔한 호수 둘레를 걷는 산책로 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="90" cy="64" r="34"/><circle class="sc-sun" cx="90" cy="64" r="19"/>
+<path class="sc-far" d="M0 112 C 70 92 140 104 200 96 S 290 88 320 100 V180 H0Z"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-water" d="M0 152 C 100 142 220 158 320 146 V180 H0Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(130 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(202 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="card__body"><div class="badges"><span class="badge badge--easy">쉬움</span></div>
+<h2 class="card__title"><a href="walk-detail.html">석촌호수 한 바퀴</a></h2>
+<p class="card__date"><time datetime="2026-12-27">2026.12.27 (일)</time> <span class="nowrap">· 09:00 – 10:30</span></p>
+<p class="card__place"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>석촌호수 동호 입구</p>
+<p class="card__meta">2.5km · 약 70분</p></div>
+</article></div>
+</section>
+<section id="panel-past" role="tabpanel" aria-labelledby="tab-past" hidden><div class="grid">
+<article class="card"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="언덕 위로 이어진 성곽길 그림"><rect class="sc-sky" width="320" height="180"/><circle class="sc-glow" cx="230" cy="64" r="34"/><circle class="sc-sun" cx="230" cy="64" r="19"/>
+<path class="sc-far" d="M0 112 C 70 92 140 104 200 96 S 290 88 320 100 V180 H0Z"/>
+<path class="sc-mid" d="M0 128 C 80 106 170 108 320 118 V180 H0Z"/><rect class="sc-path" x="20" y="116" width="16" height="10" rx="1"/><rect class="sc-path" x="46" y="115" width="16" height="10" rx="1"/><rect class="sc-path" x="72" y="114" width="16" height="10" rx="1"/><rect class="sc-path" x="98" y="112" width="16" height="10" rx="1"/><rect class="sc-path" x="124" y="111" width="16" height="10" rx="1"/><rect class="sc-path" x="150" y="110" width="16" height="10" rx="1"/><rect class="sc-path" x="176" y="109" width="16" height="10" rx="1"/><rect class="sc-path" x="202" y="108" width="16" height="10" rx="1"/><rect class="sc-path" x="228" y="106" width="16" height="10" rx="1"/><rect class="sc-path" x="254" y="105" width="16" height="10" rx="1"/>
+<path class="sc-near" d="M0 138 C 90 124 190 134 320 126 V180 H0Z"/>
+<path class="sc-path" d="M140 180 C 158 160 196 146 250 136 L 258 138 C 214 150 184 164 176 180Z"/><g transform="translate(30 140) scale(0.62)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(130 134) scale(0.74)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g><g transform="translate(202 140) scale(0.86)"><rect class="sc-trunk" x="-3" y="-6" width="6" height="18" rx="2"/><circle class="sc-tree-light" cx="-4" cy="-26" r="20"/><circle class="sc-tree" cx="2" cy="-22" r="18"/></g></svg></div><div class="card__body"><div class="badges"><span class="badge badge--normal">보통</span></div>
+<h2 class="card__title"><a href="walk-detail.html">낙산공원 성곽길 산책</a></h2>
+<p class="card__date"><time datetime="2026-12-06">2026.12.06 (일)</time> <span class="nowrap">· 08:00 – 09:30</span></p>
+<p class="card__place"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>혜화역 2번 출구</p>
+<p class="card__meta">3.0km · 약 90분</p></div>
+</article></div>
+</section></div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p><strong>주말 동네 산책</strong>은 동네 주민이 자율로 운영하는 무료 산책 모임이에요. 참가 신청 없이 시간에 맞춰 집결지로 오시면 돼요.</p>
+<p>날씨 데이터: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></p></div></footer>
+<script>{const tabs=[...document.querySelectorAll('[role=tab]')];const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});};tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];sel(n);n.focus();});});}</script>
+</body>
+</html>
