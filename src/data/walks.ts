@@ -1,7 +1,9 @@
 import type { Walk } from '../types/walk';
 
 /*
- * 운영자 편집용 모임 데이터.
+ * 운영자 편집용 모임 데이터의 내장 기본본(대체용).
+ * - 앱은 public/data/walks.json을 먼저 읽고, 읽기에 실패하면 이 데이터를 써요 (services/walkService.ts).
+ * - 모임을 고칠 때는 두 파일을 함께 고쳐 내용을 같게 유지해 주세요.
  * - 새 모임은 배열에 항목을 추가하면 돼요. id는 URL에 쓰이니 겹치지 않게 지어 주세요.
  * - 모임이 취소되면 status만 '취소'로 바꿔 주세요. 예정/지난 구분은 날짜로 자동 계산돼요.
  * - 날짜는 "YYYY-MM-DD", 시간은 "HH:mm" 형식이에요.
@@ -141,8 +143,3 @@ export const walks: Walk[] = [
     status: '정상',
   },
 ];
-
-/** id로 모임 하나를 찾는다. 없으면 undefined. */
-export function findWalkById(id: string): Walk | undefined {
-  return walks.find((walk) => walk.id === id);
-}

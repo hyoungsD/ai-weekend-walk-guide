@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/common/EmptyState';
 import { HeroScene } from '../components/common/HeroScene';
 import { Icon, type IconName } from '../components/common/Icon';
+import { LoadingState } from '../components/common/LoadingState';
 import { WalkHighlight } from '../components/walk/WalkHighlight';
-import { walks } from '../data/walks';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useWalks } from '../hooks/useWalks';
 import type { Walk } from '../types/walk';
 import { getSeoulToday, isThisWeekend } from '../utils/date';
 import { getHighlightWalks } from '../utils/walkLists';
@@ -32,6 +33,8 @@ function getHighlightHeading(walk: Walk | undefined, today: string): HighlightHe
 
 export function HomePage() {
   useDocumentTitle('홈');
+  const { walks, status } = useWalks();
+  const loading = status === 'loading';
   const today = getSeoulToday();
   const highlights = getHighlightWalks(walks, today);
   const firstWalk = highlights[0];
@@ -73,13 +76,14 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section section--join" aria-labelledby="home-walks">
+      <section className="section section--join" aria-labelledby="home-walks" aria-busy={loading}>
         <div className="container">
           <div className="section__head">
             <h2 className="section__title" id="home-walks">{heading}</h2>
             <p className="section__sub">가장 가까운 예정 모임이에요</p>
           </div>
-          {highlights.length === 0 && (
+          {loading && <LoadingState message="모임 정보를 불러오는 중이에요." />}
+          {!loading && highlights.length === 0 && (
             <EmptyState
               title="현재 예정된 모임이 없어요."
               description="지난 모임을 둘러보세요."
