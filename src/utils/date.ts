@@ -42,15 +42,9 @@ export function getWeekday(date: string): string {
   return WEEKDAYS[toUtcDate(date).getUTCDay()];
 }
 
-/** 목록·상세용 날짜 표기: "2026.12.19 (토)" */
+/** 화면 공통 날짜 표기 (카드, 하이라이트, 상세, 날씨 예보): "2026.12.19 (토)" */
 export function formatDateWithWeekday(date: string): string {
   return `${date.replaceAll('-', '.')} (${getWeekday(date)})`;
-}
-
-/** 날씨 카드용 짧은 날짜 표기: "12월 19일 (토)" */
-export function formatMonthDay(date: string): string {
-  const d = toUtcDate(date);
-  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${getWeekday(date)})`;
 }
 
 /** 시간 범위 표기: "08:00 – 09:30" */
@@ -68,4 +62,29 @@ export function getForecastRange(date: string, today: string): ForecastRange {
   if (date < today) return 'past';
   if (date > addDays(today, FORECAST_RANGE_DAYS)) return 'too-far';
   return 'in-range';
+}
+
+/** 오늘부터 산책 날짜까지 남은 일수. 당일은 0, 지난 날짜는 음수. */
+export function getDaysUntil(date: string, today: string): number {
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
+  return Math.round((toUtcDate(date).getTime() - toUtcDate(today).getTime()) / MS_PER_DAY);
+}
+
+/** 홈 하이라이트 D-day 칩 문구: 당일은 "오늘", 그 외는 "D-N" (기획서 6장 5번). */
+export function formatDday(date: string, today: string): string {
+  const days = getDaysUntil(date, today);
+  return days === 0 ? '오늘' : `D-${days}`;
+}
+
+/**
+ * 산책 날짜가 오늘이 속한 주(월~일)의 토요일 또는 일요일인지 판별한다 (기획서 6장 5번).
+ * 이미 지난 토요일(오늘이 일요일인 경우)은 이번 주말로 보지 않는다.
+ */
+export function isThisWeekend(date: string, today: string): boolean {
+  if (date < today) return false;
+  // getUTCDay: 일 0 ~ 토 6 → 월요일 시작 순번(월 0 ~ 일 6)으로 바꾼다.
+  const mondayIndex = (toUtcDate(today).getUTCDay() + 6) % 7;
+  const sunday = addDays(today, 6 - mondayIndex);
+  const saturday = addDays(sunday, -1);
+  return date === saturday || date === sunday;
 }

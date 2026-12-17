@@ -5,7 +5,8 @@ import { Icon, type IconName } from '../components/common/Icon';
 import { WalkHighlight } from '../components/walk/WalkHighlight';
 import { walks } from '../data/walks';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { getSeoulToday } from '../utils/date';
+import type { Walk } from '../types/walk';
+import { getSeoulToday, isThisWeekend } from '../utils/date';
 import { getHighlightWalks } from '../utils/walkLists';
 
 interface HowtoItem {
@@ -20,10 +21,21 @@ const HOWTO: HowtoItem[] = [
   { icon: 'free', title: '참가비 무료', text: '준비물만 챙겨 가벼운 마음으로 오세요.' },
 ];
 
+/** 하이라이트 섹션 제목. 히어로 버튼은 "{제목} 보기"로 쓴다 (기획서 6장 5번). */
+type HighlightHeading = '이번 주말 모임' | '다가오는 모임';
+
+/** 가장 가까운 모임이 이번 주(월~일) 토·일이면 "이번 주말 모임", 아니면 "다가오는 모임". 모임이 없으면 기본 제목. */
+function getHighlightHeading(walk: Walk | undefined, today: string): HighlightHeading {
+  if (!walk || isThisWeekend(walk.date, today)) return '이번 주말 모임';
+  return '다가오는 모임';
+}
+
 export function HomePage() {
   useDocumentTitle('홈');
-  const highlights = getHighlightWalks(walks, getSeoulToday());
+  const today = getSeoulToday();
+  const highlights = getHighlightWalks(walks, today);
   const firstWalk = highlights[0];
+  const heading = getHighlightHeading(firstWalk, today);
 
   return (
     <>
@@ -39,7 +51,7 @@ export function HomePage() {
             {firstWalk && (
               <div className="hero__actions">
                 <Link className="btn btn--primary" to={`/walks/${firstWalk.id}`}>
-                  이번 주말 모임 보기
+                  {heading} 보기
                 </Link>
               </div>
             )}
@@ -64,7 +76,7 @@ export function HomePage() {
       <section className="section section--join" aria-labelledby="home-walks">
         <div className="container">
           <div className="section__head">
-            <h2 className="section__title" id="home-walks">이번 주말 모임</h2>
+            <h2 className="section__title" id="home-walks">{heading}</h2>
             <p className="section__sub">가장 가까운 예정 모임이에요</p>
           </div>
           {highlights.length === 0 && (
@@ -78,11 +90,11 @@ export function HomePage() {
               }
             />
           )}
-          {highlights.length === 1 && <WalkHighlight walk={highlights[0]} />}
+          {highlights.length === 1 && <WalkHighlight walk={highlights[0]} today={today} />}
           {highlights.length > 1 && (
             <div className="highlights highlights--pair">
               {highlights.map((walk) => (
-                <WalkHighlight key={walk.id} walk={walk} />
+                <WalkHighlight key={walk.id} walk={walk} today={today} />
               ))}
             </div>
           )}

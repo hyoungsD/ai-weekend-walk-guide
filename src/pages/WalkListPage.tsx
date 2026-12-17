@@ -53,6 +53,7 @@ export function WalkListPage() {
               id={panelId(key)}
               role="tabpanel"
               aria-labelledby={tabId(key)}
+              tabIndex={0}
               hidden={key !== selected}
             >
               {items.length === 0 ? (

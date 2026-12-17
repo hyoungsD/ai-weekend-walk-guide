@@ -9,7 +9,7 @@ export function Footer() {
         <p>
           날씨 데이터:{' '}
           <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
-            Open-Meteo.com
+            Open-Meteo.com<span className="visually-hidden"> (새 탭에서 열림)</span>
           </a>
         </p>
       </div>

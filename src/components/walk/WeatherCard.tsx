@@ -1,5 +1,5 @@
 import type { WeatherState } from '../../hooks/useWeather';
-import { formatMonthDay } from '../../utils/date';
+import { formatDateWithWeekday } from '../../utils/date';
 import { Icon } from '../common/Icon';
 import { WeatherIcon } from './WeatherIcon';
 
@@ -58,11 +58,11 @@ function WeatherBody({ state, onRetry }: Omit<WeatherCardProps, 'date'>) {
           </div>
           <dl className="weather__stats">
             <div>
-              <dt>최고</dt>
+              <dt>낮 최고</dt>
               <dd>{data.tempMax}°C</dd>
             </div>
             <div>
-              <dt>최저</dt>
+              <dt>아침 최저</dt>
               <dd>{data.tempMin}°C</dd>
             </div>
             <div>
@@ -75,7 +75,7 @@ function WeatherBody({ state, onRetry }: Omit<WeatherCardProps, 'date'>) {
             <br />
             날씨 데이터:{' '}
             <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
-              Open-Meteo.com
+              Open-Meteo.com<span className="visually-hidden"> (새 탭에서 열림)</span>
             </a>
           </p>
         </>
@@ -95,7 +95,7 @@ export function WeatherCard({ date, state, onRetry }: WeatherCardProps) {
       <div className="weather__head">
         <h2 className="panel__title" id="weather-title">산책 날 날씨</h2>
         <p className="weather__date">
-          {formatMonthDay(date)}
+          {formatDateWithWeekday(date)}
           {isForecast && ' 예보'}
         </p>
       </div>

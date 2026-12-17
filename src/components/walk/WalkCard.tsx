@@ -16,10 +16,11 @@ export function WalkCard({ walk }: WalkCardProps) {
     <article className={cancelled ? 'card card--cancelled' : 'card'}>
       <SafeImage src={walk.image.src} alt={walk.image.alt} muted={cancelled} />
       <div className="card__body">
-        <WalkBadges walk={walk} />
         <h2 className="card__title">
           <Link to={`/walks/${walk.id}`}>{walk.title}</Link>
         </h2>
+        {/* 제목을 배지보다 먼저 두어 화면 낭독기가 제목부터 읽는다. 화면 배치는 CSS order */}
+        <WalkBadges walk={walk} />
         <p className="card__date">
           <time dateTime={walk.date}>{formatDateWithWeekday(walk.date)}</time>{' '}
           <span className="nowrap">· {formatTimeRange(walk.startTime, walk.endTime)}</span>

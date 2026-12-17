@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
-export type BadgeVariant = 'easy' | 'normal' | 'hard' | 'cancel';
+/** dday: 홈 하이라이트의 D-day 칩 (주황 강조색) */
+export type BadgeVariant = 'easy' | 'normal' | 'hard' | 'cancel' | 'dday';
 
 interface BadgeProps {
   variant: BadgeVariant;
