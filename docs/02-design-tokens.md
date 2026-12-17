@@ -36,6 +36,10 @@
 - 홈 전용 크기: `--hero-min-height` 500px, `--hero-scene-height` 190px, `--hero-text-max` 600px, `--measure-lead` 30em, `--highlight-thumb-min` 300px
 - 밑줄 간격 `--underline-offset` 2px
 
+## 테두리·포커스
+- 테두리 굵기: `--border-width-thin` 1px(구분선·카드 테두리), `--border-width-thick` 3px(선택된 탭 밑줄)
+- 포커스 외곽선: `--focus-ring-width` 3px(:focus-visible 외곽선), `--focus-ring-offset` 2px(외곽선과 요소 사이)
+
 ## 움직임
 - `--duration-fast` 0.15s (카드 hover), `--duration-shimmer` 1.4s (날씨 로딩 막대). `prefers-reduced-motion`이면 로딩 막대를 멈춰요.
 
