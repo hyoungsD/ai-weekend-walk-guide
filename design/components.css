@@ -1,11 +1,13 @@
 /* 컴포넌트: 모임 카드, 날씨 카드, 지도 링크, 안내 상자, 배너 */
 
 /* 모임 카드 (WalkCard) */
-.card { position: relative; display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; transition: border-color var(--duration-fast), box-shadow var(--duration-fast); }
 .card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-card); }
 .card .thumb { border-radius: 0; }
 .card__body { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); }
-.card__title { font-size: var(--font-size-lg); line-height: var(--line-height-tight); letter-spacing: -0.01em; }
+/* 제목을 코드상 먼저 두어 화면 낭독기가 제목부터 읽게 하고, 화면에서는 배지를 위에 보여준다 */
+.card__body > .badges { order: -1; }
+.card__title { font-size: var(--font-size-lg); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-tight); }
 .card__title a { text-decoration: none; }
 .card__title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
 .card__title a:focus-visible { outline: none; }
@@ -45,11 +47,11 @@
 .weather__stats dd { font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); white-space: nowrap; }
 .weather__stats dd.is-empty { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: var(--line-height-tight); padding-top: var(--space-1); }
 .weather__source { color: var(--color-text-muted); font-size: var(--font-size-xs); line-height: var(--line-height-base); }
-.weather__source a { text-underline-offset: 2px; }
+.weather__source a { text-underline-offset: var(--underline-offset); }
 .weather .btn { justify-self: start; }
 .weather__msg { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-muted); }
 .weather__msg svg { width: var(--icon-size-md); height: var(--icon-size-md); flex: none; }
-.skeleton { height: var(--space-12); border-radius: var(--radius-md); background: linear-gradient(90deg, var(--color-surface-muted), var(--color-surface), var(--color-surface-muted)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skeleton { height: var(--space-12); border-radius: var(--radius-md); background: linear-gradient(90deg, var(--color-surface-muted), var(--color-surface), var(--color-surface-muted)); background-size: 200% 100%; animation: shimmer var(--duration-shimmer) linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 
@@ -73,7 +75,7 @@
 
 /* 취소 배너 */
 .banner { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4) var(--space-5); background: var(--color-danger-soft); border: 1px solid var(--color-danger); border-radius: var(--radius-md); color: var(--color-danger); }
-.banner svg { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; margin-top: 2px; }
+.banner svg { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; margin-top: var(--space-1); }
 .banner strong { display: block; font-size: var(--font-size-md); }
 .banner p { color: var(--color-text); font-size: var(--font-size-sm); }
 
