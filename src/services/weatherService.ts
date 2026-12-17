@@ -26,7 +26,9 @@ export type WeatherErrorReason = 'timeout' | 'network' | 'http' | 'invalid-respo
 export type WeatherResult =
   | { kind: 'ok'; data: DailyWeather }
   | { kind: 'out-of-range'; reason: 'past' | 'too-far' }
-  | { kind: 'error'; reason: WeatherErrorReason; message: string };
+  | { kind: 'error'; reason: WeatherErrorReason; message: string }
+  // 호출한 쪽(화면 이탈, 의존 값 변경, StrictMode 재실행)이 취소한 경우. 오류가 아니므로 화면에 반영하지 않는다.
+  | { kind: 'aborted' };
 
 export interface WeatherRequest {
   lat: number;
@@ -93,7 +95,7 @@ function errorResult(reason: WeatherErrorReason, message: string): WeatherResult
  * 산책 날짜 하루의 예보를 가져온다.
  * - 지난 날짜, 오늘+15일 초과 날짜는 요청하지 않고 out-of-range를 반환한다.
  * - 5초 타임아웃, 네트워크·HTTP·응답 형식 오류는 모두 kind: 'error'로 반환한다.
- * - signal을 넘기면 화면을 떠날 때 요청을 취소할 수 있다.
+ * - signal을 넘기면 화면을 떠날 때 요청을 취소할 수 있다. 이때는 kind: 'aborted'를 반환한다.
  */
 export async function fetchDailyWeather(
   request: WeatherRequest,
@@ -101,7 +103,11 @@ export async function fetchDailyWeather(
 ): Promise<WeatherResult> {
   const range = getForecastRange(request.date, getSeoulToday());
   if (range !== 'in-range') return { kind: 'out-of-range', reason: range };
+  // 이미 취소된 signal에는 abort 이벤트가 다시 오지 않으므로 먼저 확인한다.
+  if (signal?.aborted) return { kind: 'aborted' };
 
+  // 타임아웃과 호출자 취소를 한 컨트롤러로 묶고, 누가 끊었는지는 플래그·signal로 구분한다.
+  // (AbortSignal.any는 구형 Safari 미지원이라 쓰지 않는다. abort(reason)의 사유 값과도 무관하게 동작한다.)
   const controller = new AbortController();
   let timedOut = false;
   const timer = setTimeout(() => {
@@ -109,7 +115,7 @@ export async function fetchDailyWeather(
     controller.abort();
   }, WEATHER_TIMEOUT_MS);
   const onOuterAbort = (): void => controller.abort();
-  signal?.addEventListener('abort', onOuterAbort);
+  signal?.addEventListener('abort', onOuterAbort, { once: true });
 
   try {
     const response = await fetch(buildUrl(request), { signal: controller.signal });
@@ -121,6 +127,8 @@ export async function fetchDailyWeather(
     if (!data) return errorResult('invalid-response', '날씨 응답 형식이 올바르지 않습니다.');
     return { kind: 'ok', data };
   } catch (error) {
+    // 호출자 취소를 먼저 본다. 타임아웃과 겹쳐도 이미 떠난 화면이므로 조용히 끝낸다.
+    if (signal?.aborted) return { kind: 'aborted' };
     if (timedOut) return errorResult('timeout', '날씨 요청이 5초 안에 끝나지 않았습니다.');
     if (error instanceof SyntaxError) {
       return errorResult('invalid-response', '날씨 응답을 읽을 수 없습니다.');

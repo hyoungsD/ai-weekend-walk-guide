@@ -44,7 +44,8 @@ export function useWeather(walk: Walk): UseWeatherResult {
     if (!shouldFetch) return;
     const controller = new AbortController();
     fetchDailyWeather({ lat, lon, date }, controller.signal).then((result) => {
-      if (controller.signal.aborted) return;
+      // cleanup으로 취소된 요청은 결과를 버린다. StrictMode에서 먼저 취소된 첫 요청도 여기서 걸러진다.
+      if (controller.signal.aborted || result.kind === 'aborted') return;
       let state: WeatherState;
       if (result.kind === 'ok') state = { status: 'ok', data: result.data };
       else if (result.kind === 'error') state = { status: 'error', reason: result.reason };
@@ -52,6 +53,8 @@ export function useWeather(walk: Walk): UseWeatherResult {
       setFetched({ key: requestKey, state });
     });
     return () => controller.abort();
+    // walk 객체가 아닌 원시값에만 의존해 객체가 새로 만들어져도 재요청·재취소가 반복되지 않는다.
+    // requestKey에 attempt가 들어 있어 '다시 시도'를 누르면 이 값이 바뀌며 재요청된다.
   }, [shouldFetch, lat, lon, date, requestKey]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
