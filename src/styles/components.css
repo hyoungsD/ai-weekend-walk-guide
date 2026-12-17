@@ -1,0 +1,82 @@
+/* 컴포넌트: 모임 카드, 날씨 카드, 지도 링크, 안내 상자, 배너 */
+
+/* 모임 카드 (WalkCard) */
+.card { position: relative; display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s; }
+.card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-card); }
+.card .thumb { border-radius: 0; }
+.card__body { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); }
+.card__title { font-size: var(--font-size-lg); line-height: var(--line-height-tight); letter-spacing: -0.01em; }
+.card__title a { text-decoration: none; }
+.card__title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+.card__title a:focus-visible { outline: none; }
+.card__title a:focus-visible::after { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.card__date { font-weight: var(--font-weight-bold); }
+.card__place, .card__meta { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.card__place { display: flex; gap: var(--space-1); align-items: center; }
+.card__place svg { width: var(--icon-size-xs); height: var(--icon-size-xs); flex: none; color: var(--color-text-subtle); }
+.card--cancelled .card__title, .card--cancelled .card__date { color: var(--color-text-muted); }
+.nowrap { white-space: nowrap; }
+
+/* 정보 목록 (dl) */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); }
+.facts dt { color: var(--color-text-subtle); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.facts dd { font-weight: var(--font-weight-bold); }
+
+/* 패널 공통 */
+.panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); }
+.panel__title { font-size: var(--font-size-lg); line-height: var(--line-height-tight); }
+
+/* 날씨 카드 (WeatherCard) */
+.weather, .weather__body { display: grid; gap: var(--space-4); background: var(--color-surface-warm); border-color: var(--color-accent-soft); }
+.weather__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.weather__date { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.weather__now { display: flex; align-items: center; gap: var(--space-4); }
+.weather-icon { width: var(--icon-size-lg); height: var(--icon-size-lg); flex: none; }
+.weather-icon--sm { width: var(--icon-size-md); height: var(--icon-size-md); }
+.weather-icon--sun { color: var(--color-weather-sun); }
+.weather-icon--cloud { color: var(--color-weather-cloud); }
+.weather-icon--rain { color: var(--color-weather-rain); }
+.weather-icon--snow { color: var(--color-weather-snow); }
+.weather__label { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
+.weather__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--color-surface); border-radius: var(--radius-md); }
+.weather__stats div { padding: var(--space-3); text-align: center; }
+.weather__stats div + div { border-left: 1px solid var(--color-border); }
+.weather__stats dt { color: var(--color-text-subtle); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.weather__stats dd { font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); white-space: nowrap; }
+.weather__stats dd.is-empty { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: var(--line-height-tight); padding-top: var(--space-1); }
+.weather__source { color: var(--color-text-muted); font-size: var(--font-size-xs); line-height: var(--line-height-base); }
+.weather__source a { text-underline-offset: 2px; }
+.weather .btn { justify-self: start; }
+.weather__msg { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-muted); }
+.weather__msg svg { width: var(--icon-size-md); height: var(--icon-size-md); flex: none; }
+.skeleton { height: var(--space-12); border-radius: var(--radius-md); background: linear-gradient(90deg, var(--color-surface-muted), var(--color-surface), var(--color-surface-muted)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* 외부 지도 링크 (MapLinks) */
+.place__name { font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); }
+.place__addr { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.map-links { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+.map-link { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-button); padding: 0 var(--space-4); border-radius: var(--radius-md); font-weight: var(--font-weight-bold); text-decoration: none; }
+.map-link svg { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; }
+.map-link__text { flex: 1; }
+.map-link__ext { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.map-link__ext svg { width: var(--icon-size-xs); height: var(--icon-size-xs); }
+.map-link--kakao { background: var(--color-kakao); color: var(--color-on-kakao); }
+.map-link--naver { background: var(--color-naver); color: var(--color-on-naver); }
+.map-link:hover { filter: brightness(0.96); }
+
+/* 안내 상자 (EmptyState) */
+.empty { display: grid; justify-items: start; gap: var(--space-3); padding: var(--space-8) var(--space-6); background: var(--color-surface-muted); border-radius: var(--radius-lg); }
+.empty__title { font-size: var(--font-size-lg); }
+.empty p { color: var(--color-text-muted); }
+
+/* 취소 배너 */
+.banner { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4) var(--space-5); background: var(--color-danger-soft); border: 1px solid var(--color-danger); border-radius: var(--radius-md); color: var(--color-danger); }
+.banner svg { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; margin-top: 2px; }
+.banner strong { display: block; font-size: var(--font-size-md); }
+.banner p { color: var(--color-text); font-size: var(--font-size-sm); }
+
+/* 이미지 대체 박스 (SafeImage) */
+.thumb--fallback { display: grid; place-items: center; align-content: center; gap: var(--space-1); color: var(--color-text-subtle); font-size: var(--font-size-sm); background: var(--color-surface-muted); }
+.thumb--fallback svg { width: var(--icon-size-md); height: var(--icon-size-md); }
